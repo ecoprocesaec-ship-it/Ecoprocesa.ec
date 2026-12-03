@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d36">
+  <meta name="description" content="Ecoprocesa: cajas de cartón reutilizables seleccionadas con responsabilidad. Asesoría y coordinación de pedidos desde Guayaquil, con envíos a todo Ecuador.">
+  <title>Ecoprocesa | Empaca mejor. Gasta menos.</title>
+  <style>
+    :root{
+      --green:#174d36;--green2:#23734c;--mint:#eaf3ed;--lime:#c8df9b;
+      --ink:#1e2a23;--muted:#627067;--paper:#fbfcfa;--white:#fff;
+      --line:#dce6de;--shadow:0 16px 42px rgba(23,77,54,.10);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(251,252,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.02em;color:var(--green);font-size:1.2rem}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:white;font-weight:900}
+    .navlinks{display:flex;align-items:center;gap:25px;color:#435349;font-size:.93rem}
+    .navlinks a:hover{color:var(--green2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#fff;padding:13px 19px;border-radius:999px;font-weight:750;border:1px solid var(--green);transition:.2s}
+    .btn:hover{background:var(--green2);transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--green)}
+    .hero{padding:76px 0 68px;background:radial-gradient(circle at 84% 18%,#dcebdc 0,transparent 28%),linear-gradient(135deg,#f7faf6,#edf5ee)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;padding:7px 12px;border-radius:999px;background:#e0eddf;color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.055em;color:var(--green);margin:20px 0}
+    .lead{font-size:1.12rem;color:#536259;max-width:620px}
+    .checks{display:flex;flex-wrap:wrap;gap:12px 20px;margin:26px 0 30px;color:#34473b;font-size:.92rem;font-weight:650}
+    .checks span:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#dcebdc;color:var(--green);margin-right:7px;font-weight:900}
+    .hero-art{min-height:360px;border-radius:32px;background:linear-gradient(145deg,#dceadd,#f6f8f1);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+    .box-art{width:68%;height:210px;background:#b98b55;position:relative;transform:rotate(-7deg);border-radius:8px;box-shadow:18px 24px 35px rgba(70,54,29,.18)}
+    .box-art:before{content:"";position:absolute;left:0;right:0;top:-35px;margin:auto;width:50%;height:36px;background:#d0a36a;clip-path:polygon(0 100%,50% 0,100% 100%)}
+    .box-art:after{content:"";position:absolute;top:0;bottom:0;left:48%;width:5px;background:rgba(91,61,29,.22)}
+    .box-label{position:absolute;z-index:1;background:#fff8e9;color:#5c482b;padding:10px 17px;border-radius:5px;font-weight:850;letter-spacing:.12em;font-size:.8rem;transform:rotate(-7deg);box-shadow:0 5px 15px #6b553322}
+    .float-note{position:absolute;bottom:25px;right:24px;background:white;border-radius:15px;padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem;font-weight:750;color:var(--green)}
+    section{padding:76px 0}
+    .section-head{max-width:700px;margin:0 auto 38px;text-align:center}
+    h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;color:var(--green);margin:0 0 14px}
+    .section-head p{color:var(--muted);margin:0}
+    .steps,.benefits,.sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .step,.benefit,.sector{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 22px rgba(23,77,54,.04)}
+    .num{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900;margin-bottom:18px}
+    h3{margin:0 0 9px;color:var(--green);font-size:1.08rem}
+    .step p,.benefit p{margin:0;color:var(--muted);font-size:.94rem}
+    .soft{background:var(--mint)}
+    .benefits{grid-template-columns:repeat(4,1fr)}
+    .benefit .symbol{font-size:1.55rem;margin-bottom:13px}
+    .sectors{grid-template-columns:repeat(3,1fr)}
+    .sector{padding:19px 22px;font-weight:750;color:#344b3c;display:flex;align-items:center;gap:12px}
+    .sector:before{content:"";width:9px;height:9px;background:#83a96d;border-radius:50%}
+    .catalog-intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:28px}
+    .catalog-intro p{color:var(--muted);max-width:480px;margin:0}
+    .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white}
+    .product-visual{height:175px;background:linear-gradient(135deg,#edf4ed,#dce9dc);display:grid;place-items:center}
+    .mini-box{width:105px;height:75px;background:#bd925f;position:relative;box-shadow:10px 12px 18px #4e41251c}
+    .mini-box:after{content:"";position:absolute;left:48%;top:0;bottom:0;width:4px;background:#916b42}
+    .product-body{padding:20px}
+    .product-body p{margin:0;color:var(--muted);font-size:.9rem}
+    .tag{display:inline-block;margin-top:13px;background:#edf4ed;color:var(--green);font-size:.76rem;font-weight:800;padding:5px 9px;border-radius:999px}
+    .cta{padding:76px 0;background:var(--green);color:white;text-align:center}
+    .cta h2{color:white;max-width:760px;margin:0 auto 15px}
+    .cta p{color:#dce9df;max-width:650px;margin:0 auto 27px}
+    .cta .btn{background:white;color:var(--green);border-color:white}
+    footer{background:#103b29;color:#dce9df;padding:34px 0}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot strong{color:white}
+    .foot a{font-weight:750}
+    .small{font-size:.85rem;color:#bfd1c4}
+    .mobile-menu{display:none}
+    @media(max-width:800px){
+      .navlinks{display:none}.mobile-menu{display:inline-flex}
+      .hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-art{min-height:270px}
+      .steps,.benefits{grid-template-columns:repeat(2,1fr)}
+      .catalog{grid-template-columns:repeat(2,1fr)}
+      .catalog-intro{display:block}.catalog-intro p{margin-top:12px}\n      .catalog-guide{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .wrap{width:min(100% - 30px,1120px)}.nav{height:66px}
+      .nav .btn{padding:10px 13px;font-size:.82rem}
+      .steps,.benefits,.sectors,.catalog{grid-template-columns:1fr}
+      section{padding:58px 0}.hero-art{min-height:230px}
+      .checks{display:grid;gap:9px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Ecoprocesa, inicio"><span class="brand-mark">E</span> ECOPROCESA</a>
+    <nav class="navlinks" aria-label="Navegación principal">
+      <a href="#proceso">Cómo trabajamos</a><a href="#beneficios">Beneficios</a><a href="#sectores">Sectores</a><a href="#catalogo">Catálogo</a>
+    </nav>
+    <a class="btn" href="https://wa.me/593988815908" target="_blank" rel="noopener">WhatsApp ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Reutilización responsable</span>
+        <h1>Empaca mejor.<br>Gasta menos.</h1>
+        <p class="lead">Cajas de cartón reutilizables seleccionadas con responsabilidad. Te asesoramos y coordinamos cada pedido con seriedad. Envíos a todo Ecuador desde Guayaquil.</p>
+        <div class="checks"><span>Atención honesta</span><span>Cajas revisadas</span><span>Compra acompañada</span></div>
+        <a class="btn" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20por%20cajas%20reutilizables." target="_blank" rel="noopener">Solicitar atención por WhatsApp ↗</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración de una caja de cartón reutilizable">
+        <div class="box-art"></div><div class="box-label">REUTILIZA</div>
+        <div class="float-note">Una alternativa práctica y responsable</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Comprar con claridad, de principio a fin.</h2>
+        <p>Te acompañamos en cada etapa para que sepas qué estás comprando y cómo recibirlo.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="num">01</div><h3>Revisamos las cajas</h3><p>Seleccionamos y verificamos las condiciones de las cajas disponibles.</p></article>
+        <article class="step"><div class="num">02</div><h3>Informamos con claridad</h3><p>Te indicamos medidas, características, disponibilidad y precios antes de confirmar.</p></article>
+        <article class="step"><div class="num">03</div><h3>Coordinamos la entrega</h3><p>Acordamos contigo la forma de despacho y los detalles del pedido.</p></article>
+        <article class="step"><div class="num">04</div><h3>Respondemos por tu pedido</h3><p>Mantenemos la comunicación antes y después de la entrega.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="beneficios">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>¿Por qué comprar siempre nuevo si puedes reutilizar?</h2>
+        <p>Dar una segunda oportunidad a materiales útiles puede ser una decisión conveniente para tu operación.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit"><div class="symbol">↘</div><h3>Menor costo</h3><p>Una alternativa para optimizar el presupuesto de empaque.</p></article>
+        <article class="benefit"><div class="symbol">♻</div><h3>Menos residuos</h3><p>Promovemos la reutilización y extendemos la vida útil de las cajas.</p></article>
+        <article class="benefit"><div class="symbol">◎</div><h3>Aprovechamiento de recursos</h3><p>Priorizamos el uso responsable de materiales que aún son funcionales.</p></article>
+        <article class="benefit"><div class="symbol">▣</div><h3>Solución para tu negocio</h3><p>Opciones prácticas para empresas, comercios y emprendimientos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sectores">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Soluciones para distintos sectores</h2>
+        <p>Consultamos tu necesidad y te orientamos según el tipo de producto y uso.</p>
+      </div>
+      <div class="sectors">
+        <div class="sector">Comercio</div><div class="sector">Alimentos</div><div class="sector">Flores</div>
+        <div class="sector">Industria</div><div class="sector">Logística</div><div class="sector">Agroindustria</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="catalogo">
+    <div class="wrap">
+      <div class="catalog-intro">
+        <div><span class="eyebrow">Catálogo actualizado</span><h2 style="margin:12px 0 0">Cajas reutilizables disponibles</h2></div>
+        <p>Consulta las medidas de cada referencia. Las dimensiones están expresadas en centímetros (largo × ancho × alto). Confirma disponibilidad y precio por WhatsApp.</p>
+      </div>
+
+      <div class="catalog-guide">
+        <article><strong>Simple corrugado</strong><span>Menor grosor, apropiado para productos más livianos.</span></article>
+        <article><strong>Doble corrugado</strong><span>Mayor estructura y resistencia para necesidades de empaque más exigentes.</span></article>
+      </div>
+
+      <div class="catalog">
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL01.jpg" alt="Caja reutilizable CL01, 39 por 28 por 27 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL01</span><h3>39 × 28 × 27 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL01%20(39%20x%2028%20x%2027%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL02.jpg" alt="Caja reutilizable CL02, 39 por 26 por 21 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL02</span><h3>39 × 26 × 21 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL02%20(39%20x%2026%20x%2021%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL03.jpg" alt="Caja reutilizable CL03, 53 por 39 por 21 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL03</span><h3>53 × 39 × 21 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL03%20(53%20x%2039%20x%2021%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL04.jpg" alt="Caja reutilizable CL04, 54 por 27 por 20 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL04</span><h3>54 × 27 × 20 cm</h3><p>Tipo de corrugado: consultar</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL04%20(54%20x%2027%20x%2020%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL05.jpg" alt="Caja reutilizable CL05, 44 por 38 por 51 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL05</span><h3>44 × 38 × 51 cm</h3><p>Tipo de corrugado: consultar</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL05%20(44%20x%2038%20x%2051%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL06.jpg" alt="Caja reutilizable CL06, 73 por 46 por 30 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL06</span><h3>73 × 46 × 30 cm</h3><p>Tipo de corrugado: consultar</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20CL06%20(73%20x%2046%20x%2030%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product unavailable">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/CL07.jpg" alt="Caja reutilizable CL07, 62 por 46 por 54 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO CL07</span><h3>62 × 46 × 54 cm</h3><p>Agotado según el catálogo consultado</p><span class="tag status-out">Agotado</span></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL01.jpg" alt="Caja reutilizable SL01, 39 por 27 por 16 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-01</span><h3>39 × 27 × 16 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-01%20(39%20x%2027%20x%2016%20cm)." target="_blank" rel="noopener">Consultar opciones similares ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL02.jpg" alt="Caja reutilizable SL02, 36 por 26 por 30 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-02</span><h3>36 × 26 × 30 cm</h3><p>Tipo de corrugado: consultar</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-02%20(36%20x%2026%20x%2030%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL03.jpg" alt="Caja reutilizable SL03, 43 por 31 por 35 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-03</span><h3>43 × 31 × 35 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-03%20(43%20x%2031%20x%2035%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL04.jpg" alt="Caja reutilizable SL04, 53 por 40 por 40 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-04</span><h3>53 × 40 × 40 cm</h3><p>Simple corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-04%20(53%20x%2040%20x%2040%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL05.jpg" alt="Caja reutilizable SL05, 53 por 39 por 21 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-05</span><h3>53 × 39 × 21 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-05%20(53%20x%2039%20x%2021%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+        <article class="product">
+          <img class="product-photo" src="https://www.reutilecuador.com/catalogo-reutil/SL06.jpg" alt="Caja reutilizable SL06, 30 por 21 por 17 centímetros" loading="lazy">
+          <div class="product-body"><span class="product-code">CÓDIGO SL-06 · NUEVO</span><h3>30 × 21 × 17 cm</h3><p>Doble corrugado</p><a class="tag product-link" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20consulto%20por%20la%20caja%20SL-06%20(30%20x%2021%20x%2017%20cm)." target="_blank" rel="noopener">Consultar este producto ↗</a></div>
+        </article>
+      </div>
+      <p style="text-align:center;color:var(--muted);margin:24px 0 0;font-size:.9rem">¿Buscas otra medida? Envíanos las dimensiones o una foto del producto y te ayudamos a encontrar una opción.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <h2>Cuéntanos qué necesitas empacar.</h2>
+      <p>Te orientaremos con honestidad para encontrar una opción adecuada para tu operación.</p>
+      <a class="btn" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20necesito%20asesor%C3%ADa%20para%20empacar." target="_blank" rel="noopener">Solicitar atención por WhatsApp ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>ECOPROCESA</strong><div class="small">Reutilización responsable · Guayaquil, Ecuador</div></div>
+    <a href="https://wa.me/593988815908" target="_blank" rel="noopener">WhatsApp: 098 881 5908 ↗</a>
+    <div class="small">© <span id="year"></span> Ecoprocesa. Todos los derechos reservados.</div>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
