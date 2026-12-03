@@ -57,13 +57,10 @@
     .catalog-intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:28px}
     .catalog-intro p{color:var(--muted);max-width:480px;margin:0}
     .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .product{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white}
-    .product-visual{height:175px;background:linear-gradient(135deg,#edf4ed,#dce9dc);display:grid;place-items:center}
-    .mini-box{width:105px;height:75px;background:#bd925f;position:relative;box-shadow:10px 12px 18px #4e41251c}
-    .mini-box:after{content:"";position:absolute;left:48%;top:0;bottom:0;width:4px;background:#916b42}
-    .product-body{padding:20px}
-    .product-body p{margin:0;color:var(--muted);font-size:.9rem}
-    .tag{display:inline-block;margin-top:13px;background:#edf4ed;color:var(--green);font-size:.76rem;font-weight:800;padding:5px 9px;border-radius:999px}
+    .product{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:white;transition:transform 0.2s, box-shadow 0.2s}
+    .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .product-body{padding:25px}
+    .tag{display:inline-block;background:#edf4ed;color:var(--green);font-size:.76rem;font-weight:800;padding:5px 9px;border-radius:999px}
     .cta{padding:76px 0;background:var(--green);color:white;text-align:center}
     .cta h2{color:white;max-width:760px;margin:0 auto 15px}
     .cta p{color:#dce9df;max-width:650px;margin:0 auto 27px}
@@ -74,28 +71,6 @@
     .foot a{font-weight:750}
     .small{font-size:.85rem;color:#bfd1c4}
     .mobile-menu{display:none}
-
-    .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .product-detail{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;min-width:0}
-    .product-detail .product-visual{height:150px}
-    .product-detail .product-body{padding:19px 20px 21px}
-    .product-code{display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.08em;color:var(--green2);background:var(--mint);padding:5px 9px;border-radius:8px;margin-bottom:9px}
-    .product-summary{color:var(--muted);font-size:.9rem;margin:0 0 14px}
-    .product-more{border-top:1px solid var(--line);padding-top:12px}
-    .product-more summary{cursor:pointer;list-style:none;color:var(--green);font-weight:800;font-size:.88rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .product-more summary::-webkit-details-marker{display:none}
-    .product-more summary:after{content:"+";font-size:1.2rem;line-height:1;background:var(--mint);border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none}
-    .product-more[open] summary:after{content:"−"}
-    .specs{display:grid;gap:9px;margin:15px 0}
-    .specs div{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
-    .specs small{color:var(--muted);font-size:.78rem}
-    .specs strong{text-align:right;color:var(--ink);font-size:.82rem}
-    .product-wa{display:inline-flex;background:var(--green);color:white;padding:9px 12px;border-radius:999px;font-size:.8rem;font-weight:800}
-    .catalog-note{margin:28px auto 0;padding:17px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center;color:var(--muted)}
-    .catalog-note strong{color:var(--green)}
-    @media(max-width:800px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}}
-
     @media(max-width:800px){
       .navlinks{display:none}.mobile-menu{display:inline-flex}
       .hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-art{min-height:270px}
@@ -183,167 +158,179 @@
     </div>
   </section>
 
+  <!-- SECCIÓN DEL CATÁLOGO ACTUALIZADA -->
   <section class="soft" id="catalogo">
     <div class="wrap">
       <div class="catalog-intro">
-        <div><span class="eyebrow">Catálogo</span><h2 style="margin:12px 0 0">Cajas y materiales disponibles</h2></div>
-        <p>Consulta las medidas reales de cada referencia. Las dimensiones están expresadas en centímetros, en orden largo × ancho × alto. Precio, estado y disponibilidad se confirman por WhatsApp.</p>
+        <div>
+          <span class="eyebrow">Catálogo</span>
+          <h2 style="margin:12px 0 0">Cartones reutilizables</h2>
+        </div>
+        <p>Encuentra la caja adecuada o solicita nuestra asesoría gratuita si no conoces la medida.</p>
       </div>
 
-      <div class="catalog-grid">
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL01</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Caja reutilizable para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>39 × 28 × 27 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL01%20(39%20x%2028%20x%2027%20cm)." target="_blank" rel="noopener">Consultar CL01 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL02</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Caja reutilizable para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>39 × 26 × 21 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL02%20(39%20x%2026%20x%2021%20cm)." target="_blank" rel="noopener">Consultar CL02 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL03</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Caja reutilizable para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>53 × 39 × 21 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL03%20(53%20x%2039%20x%2021%20cm)." target="_blank" rel="noopener">Consultar CL03 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL04</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia disponible en el catálogo de medidas.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>54 × 27 × 20 cm</strong></div><div><small>Corrugado / condición</small><strong>Por confirmar</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL04%20(54%20x%2027%20x%2020%20cm)." target="_blank" rel="noopener">Consultar CL04 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL05</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia disponible en el catálogo de medidas.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>44 × 38 × 51 cm</strong></div><div><small>Corrugado / condición</small><strong>Por confirmar</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL05%20(44%20x%2038%20x%2051%20cm)." target="_blank" rel="noopener">Consultar CL05 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL06</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia disponible en el catálogo de medidas.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>73 × 46 × 30 cm</strong></div><div><small>Corrugado / condición</small><strong>Por confirmar</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL06%20(73%20x%2046%20x%2030%20cm)." target="_blank" rel="noopener">Consultar CL06 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">CL07</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia disponible en el catálogo de medidas.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>62 × 46 × 54 cm</strong></div><div><small>Corrugado / condición</small><strong>Por confirmar</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20CL07%20(62%20x%2046%20x%2054%20cm)." target="_blank" rel="noopener">Consultar CL07 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-01</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia de la línea SL para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>39 × 27 × 16 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-01%20(39%20x%2027%20x%2016%20cm)." target="_blank" rel="noopener">Consultar SL-01 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-02</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia de la línea SL para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>36 × 26 × 30 cm</strong></div><div><small>Corrugado / condición</small><strong>Por confirmar</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-02%20(36%20x%2026%20x%2030%20cm)." target="_blank" rel="noopener">Consultar SL-02 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-03</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia de la línea SL para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>43 × 31 × 35 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-03%20(43%20x%2031%20x%2035%20cm)." target="_blank" rel="noopener">Consultar SL-03 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-04</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia de la línea SL para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>53 × 40 × 40 cm</strong></div><div><small>Corrugado / condición</small><strong>Simple corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-04%20(53%20x%2040%20x%2040%20cm)." target="_blank" rel="noopener">Consultar SL-04 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-05</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia de la línea SL para empaque y despacho.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>53 × 39 × 21 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-05%20(53%20x%2039%20x%2021%20cm)." target="_blank" rel="noopener">Consultar SL-05 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
-        <article class="product-detail">
-          <div class="product-visual"><div class="mini-box"></div></div>
-          <div class="product-body"><span class="product-code">SL-06</span><h3>Caja de cartón</h3>
-            <p class="product-summary">Referencia indicada como nueva según la ficha del catálogo.</p>
-            <details class="product-more"><summary>Consultar medidas y detalles</summary>
-              <div class="specs"><div><small>Medidas</small><strong>30 × 21 × 17 cm</strong></div><div><small>Corrugado / condición</small><strong>Doble corrugado · Nuevo según ficha</strong></div><div><small>Precio y disponibilidad</small><strong>Por consulta</strong></div></div>
-              <a class="product-wa" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20quiero%20consultar%20la%20caja%20SL-06%20(30%20x%2021%20x%2017%20cm)." target="_blank" rel="noopener">Consultar SL-06 por WhatsApp ↗</a>
-            </details>
-          </div>
-        </article>
+      <!-- BLOQUE DE ASESORÍA -->
+      <div style="background:white;border:1px solid var(--line);border-radius:22px;padding:20px 25px;margin-bottom:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;">
+        <div>
+          <h3 style="margin:0 0 5px;font-size:1.1rem;color:var(--green);">¿No sabes qué medida necesitas?</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.95rem;">Cuéntanos qué deseas empacar, su peso aproximado y cuántas cajas necesitas. Te asesoramos sin costo.</p>
+        </div>
+        <a class="btn" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20necesito%20asesor%C3%ADa%20para%20elegir%20el%20tama%C3%B1o%20de%20caja." target="_blank" rel="noopener">Quiero asesoría ↗</a>
       </div>
 
-      <div class="catalog-note"><strong>¿Necesitas cotizar?</strong> Indica el código, la cantidad y la ciudad de entrega. El precio, estado y disponibilidad se confirman por WhatsApp.</div>
-      <p style="text-align:center;color:var(--muted);margin:20px 0 0;font-size:.9rem">También gestionamos recuperación de materiales y equipos de segunda mano.</p>
-    </div>
-  </section>
+      <!-- BUSCADOR Y LEYENDA -->
+      <div style="margin-bottom:25px;text-align:center;">
+        <input type="text" id="searchMedida" placeholder="🔍 Escribe una medida para filtrar (ej. 39x28)..." style="width:100%;max-width:400px;padding:14px 20px;border:1px solid var(--line);border-radius:999px;font-family:inherit;font-size:0.95rem;box-shadow:0 4px 12px rgba(23,77,54,.05);">
+      </div>
+      <div style="display:flex;justify-content:center;gap:25px;margin-bottom:25px;font-size:0.85rem;color:var(--muted);flex-wrap:wrap;">
+        <span><strong>1. Largo</strong> (de un extremo al otro)</span>
+        <span><strong>2. Ancho</strong> (medida de fondo)</span>
+        <span><strong>3. Alto</strong> (desde la base hasta arriba)</span>
+      </div>
 
-  <section class="cta" id="contacto">
-    <div class="wrap">
-      <h2>Cuéntanos qué necesitas empacar.</h2>
-      <p>Te orientaremos con honestidad para encontrar una opción adecuada para tu operación.</p>
-      <a class="btn" href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20necesito%20asesor%C3%ADa%20para%20empacar." target="_blank" rel="noopener">Solicitar atención por WhatsApp ↗</a>
-    </div>
-  </section>
-</main>
+      <!-- TARJETAS DEL CATÁLOGO -->
+      <div class="catalog" id="catalogGrid" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));">
+        
+        <!-- Producto CL01 -->
+        <article class="product" data-medida="39 28 27">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL01</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Doble corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">39 × 28 × 27 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL01%20(39x28x27%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
 
-<footer>
-  <div class="wrap foot">
-    <div><strong>ECOPROCESA</strong><div class="small">Reutilización responsable · Guayaquil, Ecuador</div></div>
-    <a href="https://wa.me/593988815908" target="_blank" rel="noopener">WhatsApp: 098 881 5908 ↗</a>
-    <div class="small">© <span id="year"></span> Ecoprocesa. Todos los derechos reservados.</div>
-  </div>
-</footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
-</body>
-</html>
+        <!-- Producto CL02 -->
+        <article class="product" data-medida="39 26 21">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL02</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Doble corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">39 × 26 × 21 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL02%20(39x26x21%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto CL03 -->
+        <article class="product" data-medida="53 39 21">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL03</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Doble corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">53 × 39 × 21 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL03%20(53x39x21%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto CL04 -->
+        <article class="product" data-medida="54 27 20">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL04</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">54 × 27 × 20 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL04%20(54x27x20%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto CL05 -->
+        <article class="product" data-medida="44 38 51">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL05</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">44 × 38 × 51 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL05%20(44x38x51%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto CL06 -->
+        <article class="product" data-medida="73 46 30">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL06</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">73 × 46 × 30 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL06%20(73x46x30%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto CL07 -->
+        <article class="product" data-medida="62 46 54">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código CL07</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">62 × 46 × 54 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20CL07%20(62x46x54%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto SL-01 -->
+        <article class="product" data-medida="39 27 16">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código SL-01</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Doble corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">39 × 27 × 16 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20SL-01%20(39x27x16%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar opciones similares →</a>
+          </div>
+        </article>
+
+        <!-- Producto SL-02 -->
+        <article class="product" data-medida="36 26 30">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código SL-02</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">36 × 26 × 30 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20SL-02%20(36x26x30%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto SL-03 -->
+        <article class="product" data-medida="43 31 35">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código SL-03</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Doble corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">43 × 31 × 35 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20SL-03%20(43x31x35%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto SL-04 -->
+        <article class="product" data-medida="53 40 40">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:var(--muted);letter-spacing:0.05em;">Código SL-04</span>
+              <span class="tag" style="margin:0;background:#f0f7f1;font-size:0.7rem;">Simple corrugado</span>
+            </div>
+            <h3 style="font-size:1.8rem;margin:10px 0;color:var(--green);">53 × 40 × 40 cm</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:15px;">Largo × ancho × alto</p>
+            <a href="https://wa.me/593988815908?text=Hola%20Ecoprocesa%2C%20me%20interesa%20la%20caja%20SL-04%20(53x40x40%20cm)." target="_blank" rel="noopener" style="font-weight:750;color:var(--green2);font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;">Consultar este producto →</a>
+          </div>
+        </article>
+
+        <!-- Producto SL-05 -->
+        <article class="product" data-medida="53 39 21">
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px;">
+              <span style="font-size:0.8rem;font-weight:800;color:
