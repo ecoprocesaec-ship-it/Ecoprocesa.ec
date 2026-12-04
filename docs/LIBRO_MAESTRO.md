@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.2 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.3 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -50,8 +50,29 @@ MOVIMIENTOS: referencias a lote/sublote, origen, destino, cantidad, unidad y ope
 Criterios dimensionales de agrupación, tolerancias, categorías comerciales propias, condiciones de rechazo, responsables definitivos y formatos físicos de etiqueta. No fijar resistencia o aptitud alimentaria sin evidencia.
 Referencia metodológica: ISO 9001:2015, 8.5.2 (trazabilidad) y 8.7 (control de salidas no conformes); no implica certificación.
 
+## ECO-05 — Producción, corte y acondicionamiento
+Versión de unidad 0.1. Responsable propuesto: Daniel; ejecución por operarios capacitados. Entrada: sublotes A/B autorizados; salida: cajas aptas para empaquetar, reproceso y residuos segregados.
+1. Abrir orden de producción con ID único, sublote, ruta A (limpieza) o B (transformación), referencia propia de caja, dimensiones objetivo, cantidad prevista, turno y responsable.
+2. Antes de operar maquinaria: verificar evaluación de riesgos, resguardos, parada de emergencia, estado eléctrico y mecánico, capacitación y autorización. No operar maquinaria artesanal hasta validación técnica de seguridad. Aislar energías antes de limpieza interna, ajustes o desatascos; no retirar resguardos durante operación.
+3. Registrar inicio y fin, máquina o puesto manual, operarios, paradas y motivo; consumir únicamente material disponible del sublote, descontando kg y piezas en registros separados.
+4. Acondicionar y/o transformar según orden aprobada; registrar dimensiones reales, tipo de corrugado y resultados de inspección de humedad, limpieza, integridad y conformidad dimensional. No declarar carga admisible sin evidencia.
+5. Registrar cajas terminadas aptas, unidades rechazadas, unidades pendientes de reproceso y kg de recortes/residuos. Separar material sospechoso de contaminación. El reproceso mantiene identificación y no duplica producción ni pago.
+6. Validar resultados y transferir cajas aptas a ECO-06 para empaquetado y etiquetado. Hasta entonces no se publican como disponibles para venta. Conciliar balance de masa incluyendo material en proceso y diferencias de medición.
+### Datos propuestos
+ORDENES_PRODUCCION: id_orden, id_sublote, referencia, ruta, maquina, turno, responsable, inicio, fin, objetivo_unidades, estado.
+REGISTROS_PRODUCCION: id_registro, id_orden, operador, entrada_kg, piezas_entrada, aptas_unidades, rechazo_unidades, reproceso_unidades, salida_apta_kg, rechazo_kg, reproceso_kg, recortes_kg, saldo_proceso_kg, minutos_trabajo, minutos_parada, motivo, aprobador.
+Control: identificadores idempotentes, bloqueo de escritura concurrente, validación de saldo y auditoría. Correcciones mediante reversión registrada. Si varias personas participan, registrar contribución sin multiplicar unidades.
+### Indicadores y liquidación
+- Productividad = cajas aptas / horas efectivas de operación; productividad laboral = cajas aptas / horas-persona.
+- Rendimiento en masa = kg de cajas aptas / kg consumidos × 100; no equiparar piezas de entrada con cajas de salida.
+- Propuesta de liquidación: USD 0,10 por caja terminada aprobada, una sola vez, con responsable beneficiario y aprobación administrativa. No asumir que aplica por operario ni que incluye costos de energía, mantenimiento o materia prima. Confirmar acuerdo y alcance antes de activar pagos.
+- Ejemplo ficticio: 1.000 cajas aptas en 5 horas efectivas = 200 cajas/h; valor provisional USD 100. Si 40 cajas rechazadas adicionales, no incluirlas en liquidación propuesta.
+### Criterios de aceptación pendientes
+Rechazar orden sin lote válido, consumo superior al saldo, registros duplicados y cantidades negativas; verificar que reproceso no duplique unidades aptas ni pagos y que no exista disponibilidad comercial antes de ECO-06. Conciliar pesajes con tolerancia validada. Verificar seguridad de máquinas en campo, especificaciones dimensionales y aprobación de tarifa.
+Referencia metodológica: ISO 9001:2015, 8.5.1, 8.5.2 y 8.7; ISO 12100:2010 para evaluación y reducción de riesgos de maquinaria. No implica certificación.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción; ECO-06 paquetes/QR; ECO-07 inventario/reservas; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR; ECO-07 inventario/reservas; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
