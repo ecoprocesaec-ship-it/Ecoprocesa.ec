@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.8 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.9 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -9,6 +9,28 @@ Versión 0.8 — 2026-12-04. Estado: diseño operativo, pendiente de validación
 - D05: tarifa informada USD 0,10 por cartón; criterio de liquidación pendiente de confirmación.
 - D06: catálogo en rama mejora-catalogo, no publicado; referencias orientativas.
 
+## ECO-00 — Gobierno empresarial y metodología documental transversal
+Versión de unidad 0.1. Incorporada por solicitud del 2026-12-04. Aplicar el enfoque de sistemas y mecánicas empresariales adaptado previamente en GeoPro y Technical Optometry, inspirado en Álvaro Luque. No se declara reproducción literal de su metodología ni certificación: las áreas siguientes son una adaptación propia, pendiente de cotejar con fuentes primarias.
+### Sistemas empresariales e indicadores
+- Dirección y liderazgo: objetivos, decisiones, responsables, delegación, reuniones y cierre de compromisos. Indicador: acciones cerradas a tiempo.
+- Comercial y marketing: oferta por SKU, segmentos, captación, consultas, cotizaciones, conversión, ventas, recurrencia y seguimiento posventa. Distinguir alcance de resultados comerciales; no publicar existencias no validadas.
+- Operaciones y calidad: ECO-03 a ECO-08, seguridad, trazabilidad, capacidad, mermas, tiempos y cumplimiento de entregas.
+- Finanzas: ECO-10, costos, margen, facturación, cobros, flujo de caja, presupuesto y reinversión; separar ingresos de utilidad.
+- Talento humano: roles, perfiles, selección, inducción, capacitación, desempeño, seguridad, compensación y capacidad; matriz de responsabilidades y sustitución de puestos críticos. No depender de una sola persona.
+- Innovación y tecnología: ECO-01/02/09, maquinaria, automatización, experimentos controlados y aceptación técnica.
+- Expansión: evaluar demanda, capacidad, margen, riesgo y capital antes de ampliar; pruebas piloto antes de escalar.
+- Cultura, aprendizaje y mejora continua: registrar incidentes, brechas, hipótesis, lecciones y acciones; usar indicadores verificables. P.I.C. queda como término pendiente de definición con fuente primaria, no inferir significado.
+### Mecánica de supervisión
+Cada unidad de trabajo tendrá código, objetivo, requisito, estado esperado, estado observado, evidencia, brecha validada o hipótesis, acción, responsable, prioridad, plazo, medios/insumos, indicador, criterio de aceptación, versión y evidencia de cierre. Revisión diaria breve propuesta, semanal de indicadores y mensual de estrategia; periodicidad pendiente de aprobar.
+### Protocolo documental y publicación
+Recuperar antes de reconstruir; verificar antes de afirmar; documentar después de aprobar. Consultar Libro Maestro y antecedentes antes de iniciar; registrar unidad y versión; preparar borrador y pruebas; contrastar evidencia y resolver discrepancias; obtener aprobación del responsable; actualizar Libro Maestro con cambios y limitaciones; publicar únicamente versión autorizada; verificar enlace, funcionamiento, privacidad y evidencia de publicación; archivar resultados, correcciones y aprendizajes. Publicación no equivale a validación de la operación.
+Estados: propuesto, documentado, en desarrollo, en prueba, aprobado, publicado, verificado, bloqueado, archivado. No avanzar por mera declaración. Para publicación comercial verificar datos propios, stock, imágenes autorizadas, precios y contactos; para difusión externa verificar audiencia, objetivo, contenido, autorización y métricas; para software verificar pruebas, permisos, entorno, reversión y versión.
+### Repositorios y clasificación documental
+GitHub: fuente versionada del código y Libro Maestro técnico (rama mejora-catalogo, sin publicar). Drive empresarial: estructura creada con 01 Libro Maestro, 02 Base de datos operativa, 03 Procedimientos y manuales, 04 Desarrollo tecnológico y 05 Reportes e indicadores. Definir una única versión rectora y referencias cruzadas; no mantener copias editables divergentes. Datos de clientes, inventario real y finanzas deben permanecer privados; no subirlos al repositorio público.
+### Pendientes
+Validar adaptación de sistemas con materiales originales de Álvaro Luque; definir responsables, periodicidad, objetivos e indicadores meta. Crear registro de unidades, matriz de responsabilidades y bitácora de publicación; vincular Drive y GitHub. No implica implementación ni aprobación final de los nuevos criterios.
+Referencias de continuidad: GeoPro_Registro_Maestro_Supervision.md y Libro_Maestro_SmartRisk_v2_3.pdf (antecedentes recuperados; cotejo íntegro pendiente); ISO 9001:2015, 4.4, 5.3, 7.5, 9.1 y 10.3 como referencia de diseño.
+ 
 ## ECO-03 — Recepción y pesaje
 Responsable propuesto: Kevin u operario autorizado. Objetivo: trazabilidad desde ingreso hasta clasificación.
 1. Abrir lote con ID único, fecha/hora, proveedor, tipo, comprobante externo (si existe), responsable y ubicación.
@@ -186,7 +208,7 @@ Confirmar quién recibe USD 0,10, qué actividades incluye, unidad elegible, rep
 Referencia metodológica: ISO 9001:2015, 9.1 y 10.3; principios de costeo de inventarios de NIC 2 como referencia conceptual, sin afirmar aplicabilidad contable específica.
 
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero: especificación documentada; ECO-10 costos: especificación documentada. Siguiente fase: implementación funcional ECO-02 y pruebas integradas ECO-03 a ECO-10.
+ECO-00 gobierno empresarial y metodología documental: especificación documentada; ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero: especificación documentada; ECO-10 costos: especificación documentada. Siguiente fase: implementación funcional ECO-02 y pruebas integradas ECO-03 a ECO-10.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
