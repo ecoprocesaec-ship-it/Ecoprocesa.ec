@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.3 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.4 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -71,8 +71,28 @@ Control: identificadores idempotentes, bloqueo de escritura concurrente, validac
 Rechazar orden sin lote válido, consumo superior al saldo, registros duplicados y cantidades negativas; verificar que reproceso no duplique unidades aptas ni pagos y que no exista disponibilidad comercial antes de ECO-06. Conciliar pesajes con tolerancia validada. Verificar seguridad de máquinas en campo, especificaciones dimensionales y aprobación de tarifa.
 Referencia metodológica: ISO 9001:2015, 8.5.1, 8.5.2 y 8.7; ISO 12100:2010 para evaluación y reducción de riesgos de maquinaria. No implica certificación.
 
+## ECO-06 — Empaquetado, etiquetado QR y liberación comercial
+Versión de unidad 0.1. Responsable propuesto: operario de empaque; Kevin valida conteo, ubicación y liberación. Entrada: cajas aptas de ECO-05; salida: paquetes identificados y unidades disponibles.
+1. Seleccionar orden de producción y referencia propia (SKU) con dimensiones, tipo de corrugado y condición. Mantener un solo SKU y lote de origen por paquete en la fase inicial; no usar códigos de terceros como SKU propios.
+2. Contar y agrupar cajas en paquetes manejables; 25 unidades como formato inicial orientativo, configurable por dimensión, peso, pedido y ergonomía. Registrar cantidad real, incluso paquetes incompletos. No exceder capacidad verificada de equipos ni límites de manipulación definidos en evaluación de riesgos.
+3. Generar ID único de paquete (ejemplo PK-20261204-000001) y etiqueta con QR que contiene únicamente identificador estable; incluir texto legible: SKU, dimensiones, corrugado, unidades, lote, fecha, ubicación y estado. No incluir datos personales ni precios internos. Reimpresión conserva ID y deja auditoría; no crea stock.
+4. Escanear etiqueta y asignar ubicación física (zona/pasillo/posición según plano real pendiente). Verificar coincidencia de conteo, condición, integridad del empaque y legibilidad. Estado inicial PENDIENTE; liberar únicamente tras validación autorizada y almacenamiento confirmado.
+5. Al liberar, transferir cantidad desde producción apta no empacada a inventario terminado mediante movimiento único e idempotente. El saldo vendible es inventario terminado apto menos reservas activas; no sumar paquetes y unidades como si fueran cantidades independientes. La web consulta solo disponibilidad agregada por SKU, sin datos internos.
+6. Si se abre un paquete, registrar fraccionamiento: cerrar el ID anterior, crear identificadores hijos para saldos o cantidades separadas y conservar vínculo, lote, reservas y cantidad total. No alterar stock por reempaque; despachos, daños y ajustes se registran mediante movimientos autorizados. Segregar paquetes no conformes.
+### Contrato de datos propuesto
+PRODUCTOS: sku, descripción, largo_cm, ancho_cm, alto_cm, tipo_medida, corrugado, condición, activo.
+PAQUETES: id_paquete, sku, id_lote, id_orden, id_padre, unidades_iniciales, fecha_hora, ubicación, operador, aprobador, estado.
+MOVIMIENTOS: id_evento, id_paquete, sku, lote, origen, destino, unidades, operador, fecha_hora, referencia, idempotencia. Saldo y reservas se calculan a partir de registros válidos; no editar directamente cantidades acumuladas. Escrituras serializadas y auditadas mediante Apps Script; conciliación si falla una operación compuesta.
+### Ejemplo y aceptación
+- Simulación: 1.000 cajas aptas de un mismo SKU/lote producen 40 paquetes de 25. Si se reservan 250 unidades, quedan 750 vendibles sin modificar el stock físico de 1.000 hasta despacho.
+- Una tanda de 63 unidades genera 2 paquetes de 25 y 1 de 13, sin pérdida de saldo.
+- Rechazar conteos nulos/negativos, doble escaneo de liberación, SKU/lote inconsistente y empaquetado mayor al saldo apto. Verificar reimpresión, fraccionamiento con reservas, escaneo desde celular y actualización de tablero tras cada movimiento. Probar que el catálogo no muestra paquetes pendientes o en cuarentena.
+### Pendientes
+Validar tamaño y peso de paquetes, material de envoltura, impresora/etiquetas, mapa físico, responsables, catálogo de SKU y política de reservas. Implementar y probar Google Sheets/Apps Script y publicación de disponibilidad; el presente documento no implica conexión activa.
+Referencia metodológica: ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 8.5.4 (preservación), 8.6 (liberación). QR como identificador interno, sin afirmar conformidad GS1.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR; ECO-07 inventario/reservas; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
