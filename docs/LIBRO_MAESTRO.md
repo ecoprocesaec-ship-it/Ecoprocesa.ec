@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.7 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.8 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -162,8 +162,31 @@ Alertar stock bajo por SKU (umbral configurable), pedido próximo a vencer o atr
 Validar diseño de pantalla, roles, alertas, umbrales, conectividad, frecuencia de refresco y dispositivos. Implementar ECO-02, cargar inventario inicial conciliado, probar en bodega y conectar catálogo. No existe tablero operativo activo ni conexión probada.
 Referencia metodológica: ISO 9001:2015, 9.1 (seguimiento, medición, análisis y evaluación) y 10.3 (mejora continua). No implica certificación.
 
+## ECO-10 — Costos, productividad y liquidaciones
+Versión de unidad 0.1. Responsable propuesto: Daniel registra y verifica producción; Erika aprueba liquidaciones y costos. La tarifa informada de USD 0,10 por cartón no constituye por sí sola un costo total, precio de venta ni utilidad.
+### Procedimiento
+1. Consolidar por turno, orden, SKU y beneficiario las cajas aprobadas en ECO-05; identificar unidades elegibles según acuerdo comercial. Excluir duplicados y reprocesos ya remunerados. Mantener tarifa histórica vigente por fecha y aprobación.
+2. Generar preliquidación = unidades elegibles × tarifa acordada; revisar contra producción aprobada y registros previos. Estados: borrador, revisada, aprobada, pagada, anulada. Registrar fecha, comprobante y responsable. No ejecutar pagos automáticamente. Si participan varios operarios, definir reparto sin duplicar unidades remuneradas.
+3. Registrar costos de materia prima por lote, mano de obra, energía, embalaje, mantenimiento, depreciación y otros gastos pertinentes; distinguir costos directos, indirectos y distribución. Evitar contabilizar dos veces la tarifa y los conceptos que esta cubra. Separar costos de producción de gastos de entrega y venta.
+4. Asignar costos a órdenes/SKU con criterios documentados (consumo real, horas de máquina u otra base validada). Costo unitario de producción = costo atribuible a cajas terminadas / unidades aptas, considerando producción en proceso, mermas y coproductos cuando corresponda. No calcular si denominador es cero o faltan datos esenciales.
+5. Conciliar ventas netas y costo de unidades vendidas en el mismo período; margen bruto = ventas netas − costo de ventas; margen porcentual = margen bruto / ventas netas × 100 si ventas netas positivas. No tratar reservas como ventas ni cobros como utilidad.
+### Datos propuestos
+TARIFAS: id_tarifa, concepto, valor_usd, unidad, vigencia_desde, vigencia_hasta, aprobador.
+LIQUIDACIONES: id_liquidacion, beneficiario, periodo, estado, total_usd, aprobador, fecha_pago, comprobante.
+DETALLE_LIQUIDACION: id_detalle, id_liquidacion, id_registro_produccion, unidades_elegibles, id_tarifa, valor_usd, clave_idempotente.
+COSTOS: id_costo, fecha, categoria, id_lote, id_orden, monto_usd, documento, base_asignacion, responsable, estado.
+Control: acceso restringido, auditoría, reversión trazable, escritura serializada y validación de unidades no liquidadas; usar centavos enteros o redondeo monetario consistente.
+### Indicadores
+Cajas aptas por hora efectiva de máquina; cajas aptas por hora-persona; kg recuperados / kg consumidos; merma kg; costo unitario; valor pendiente de liquidar; margen bruto por SKU cuando datos completos. Diferenciar costos estimados de reales y datos faltantes de cero.
+### Ejemplo simulado y pruebas
+5.000 cajas elegibles × USD 0,10 = USD 500 de liquidación provisional. Si se producen en 20 horas efectivas de una máquina, productividad = 250 cajas/h. Si se emplean 40 horas-persona, productividad laboral = 125 cajas/hora-persona. No inferir utilidad sin costos, ventas y alcance de tarifa.
+Probar 1.000 unidades a USD 0,10 = USD 100; reintento no duplica pago; reproceso no remunera dos veces; cambio de tarifa no altera liquidación histórica; anulación mantiene evidencia; falta de costos o denominador cero no produce un margen ficticio.
+### Pendientes
+Confirmar quién recibe USD 0,10, qué actividades incluye, unidad elegible, reparto, periodicidad y aprobación. Validar bases de asignación, costos y datos reales. Implementar Google Sheets/Apps Script y pruebas integrales. No hay liquidaciones activas ni costos reales cargados.
+Referencia metodológica: ISO 9001:2015, 9.1 y 10.3; principios de costeo de inventarios de NIC 2 como referencia conceptual, sin afirmar aplicabilidad contable específica.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero: especificación documentada; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero: especificación documentada; ECO-10 costos: especificación documentada. Siguiente fase: implementación funcional ECO-02 y pruebas integradas ECO-03 a ECO-10.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
