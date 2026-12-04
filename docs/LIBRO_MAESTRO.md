@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.5 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.6 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -115,8 +115,32 @@ Apps Script: centralizar todas las escrituras autorizadas en el mismo proyecto, 
 Aprobar duración de reserva, prioridad comercial, política de fraccionamiento, permisos y frecuencia de conteos; implementar y probar ECO-02 (Sheets/Apps Script) y conexión de catálogo. No existe inventario real cargado ni automatización verificada.
 Referencia metodológica: ISO 9001:2015, 8.5.2 (identificación y trazabilidad) y 8.5.4 (preservación). No implica certificación.
 
+## ECO-08 — Ventas, administración de pedidos y despacho
+Versión de unidad 0.1. Responsables propuestos: Daniel, Jéssica y Erika registran y administran pedidos según permisos; Kevin prepara y despacha; administración verifica condiciones comerciales y cobros.
+1. Crear pedido con ID único, cliente, contacto, vendedor, fecha, fecha comprometida de entrega, dirección o modalidad de retiro, observaciones y líneas por SKU, cantidad, precio acordado y descuentos autorizados. Separar cotización de pedido confirmado.
+2. Vincular cada línea a reservas ECO-07; confirmar solo cantidades con saldo reservado válido. Si hay faltantes, registrar pendiente de producción como demanda no cubierta, sin prometer stock inexistente. No duplicar reservas al confirmar.
+3. Tablero de pedidos: borrador, cotizado, pendiente de stock, reservado, confirmado, en preparación, listo, parcialmente despachado, despachado, entregado, cancelado. Separar estado de pago (pendiente, parcial, pagado, conciliado) del estado logístico. Mantener historial de responsables, fechas y cambios.
+4. Kevin recibe una lista de preparación por pedido, SKU, lote, ubicación, paquete QR y unidades. Escanear paquetes, verificar cantidad y calidad, registrar diferencias y fraccionamientos según ECO-06/07. No descontar stock nuevamente al preparar.
+5. Registrar despacho autorizado con ID único, transportista o retiro, fecha, unidades efectivas por línea, evidencia y receptor cuando corresponda. Reducir stock físico apto y saldo reservado en la misma operación lógica; en despacho parcial conservar el saldo pendiente. Confirmación de entrega posterior no vuelve a descontar stock.
+6. Cancelación libera solo saldo reservado no despachado; devoluciones se registran separadamente y pasan inspección antes de reincorporar stock apto. Cambios de cantidad, precio o fecha requieren registro y autorización según rol.
+7. Tablero muestra pedidos por fecha comprometida, vendedor, cliente, saldo pendiente, estado, alertas de atraso y próximos despachos; filtros por responsable y estado. Monitor de bodega muestra únicamente datos operativos necesarios, sin contactos ni precios. Catálogo público muestra disponibilidad agregada, no datos de pedidos.
+### Contrato de datos propuesto
+CLIENTES: id_cliente, nombre, contacto, datos_entrega, activo. Acceso restringido.
+PEDIDOS: id_pedido, id_cliente, vendedor, fecha, fecha_comprometida, modalidad, estado_logistico, estado_pago, observaciones.
+LINEAS_PEDIDO: id_linea, id_pedido, sku, cantidad_solicitada, precio_unitario, descuento, id_reserva (o relación de múltiples reservas), estado.
+DESPACHOS: id_despacho, id_pedido, fecha, responsable, modalidad, evidencia, estado.
+DETALLE_DESPACHO: id_detalle, id_despacho, id_linea, id_paquete, id_reserva, unidades.
+EVENTOS_PEDIDO: id_evento, id_pedido, estado_anterior, estado_nuevo, fecha_hora, operador, motivo, idempotencia.
+Pagos: registrar referencias y montos autorizados; no sustituye facturación fiscal ni contabilidad. No almacenar datos de tarjetas. Control de acceso, auditoría y escritura serializada en Apps Script conforme ECO-07.
+### Ejemplo y aceptación
+Pedido ficticio de 300 cajas: reserva 300; despacho 200; quedan 100 pendientes y reservadas. Si se cancela saldo restante, liberar 100 sin modificar lo ya despachado. Probar pedidos simultáneos, faltantes, múltiples SKU, modificación de fecha, despacho parcial, reintento idempotente, devolución y restricciones de rol. Alertar pedidos vencidos no entregados y distinguir atraso de preparación y entrega.
+Indicadores: pedidos abiertos, unidades comprometidas pendientes, pedidos listos, entregas a tiempo, pedidos atrasados y saldo comercial pendiente de cobro. Entregas a tiempo = pedidos entregados dentro del compromiso / pedidos entregados con fecha comprometida válida.
+### Pendientes
+Validar política de precios, descuentos, crédito, reservas, responsables, transporte, evidencia de entrega e integración contable. Implementar y probar Sheets/Apps Script y tablero. No hay pedidos reales registrados ni automatización activa.
+Referencia metodológica: ISO 9001:2015, 8.2.3 (revisión de requisitos), 8.5.2 (trazabilidad), 8.6 (liberación). No implica certificación.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero; ECO-10 costos: pendientes.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
