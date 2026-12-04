@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.6 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.7 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -139,8 +139,31 @@ Indicadores: pedidos abiertos, unidades comprometidas pendientes, pedidos listos
 Validar política de precios, descuentos, crédito, reservas, responsables, transporte, evidencia de entrega e integración contable. Implementar y probar Sheets/Apps Script y tablero. No hay pedidos reales registrados ni automatización activa.
 Referencia metodológica: ISO 9001:2015, 8.2.3 (revisión de requisitos), 8.5.2 (trazabilidad), 8.6 (liberación). No implica certificación.
 
+## ECO-09 — Cabina de Control Ecoprocesa
+Versión de unidad 0.1. Objetivo: centralizar información operativa, comercial y administrativa a partir de los registros ECO-03 a ECO-08, sin solicitar recuentos telefónicos ni duplicar digitación.
+### Vistas y permisos propuestos
+- Monitor de bodega (modo lectura, pantalla completa): kg recibidos y pendientes de clasificación, cajas en proceso, producción apta del turno, paquetes liberados, cajas disponibles y comprometidas, pedidos por preparar y alertas de despacho. Sin datos personales, precios ni costos.
+- Kevin: recepción, ubicaciones, escaneo QR, preparación y despacho; conciliación autorizada.
+- Daniel: producción, órdenes, calidad, productividad, consulta y reservas comerciales autorizadas.
+- Jéssica: catálogo interno, disponibilidad por SKU, cotizaciones, reservas, pedidos y seguimiento según permisos.
+- Erika: supervisión administrativa, indicadores consolidados, aprobaciones y auditoría; acceso a costos según autorización.
+- Catálogo público: disponibilidad agregada por SKU aprobado y fecha de actualización; nunca clientes, responsables, costos ni ubicaciones.
+### Indicadores y fuentes
+Recepción: kg netos de pesajes válidos; distinguir pesaje parcial. Clasificación: kg por destino A/B/C/Q y balance. Producción: cajas aptas por turno, cajas/hora efectiva y merma en kg, sin contar reprocesos dos veces. Empaque: paquetes activos y unidades liberadas. Inventario: unidades físicas aptas, reservadas pendientes y disponibles = aptas − reservas; alertar saldos inconsistentes. Pedidos: abiertos, listos, atrasados, unidades pendientes y demanda no cubierta por SKU; distinguir atraso de preparación y entrega. Costos: valor provisional de unidades aprobadas × tarifa acordada, sujeto a ECO-10; no confundir con utilidad.
+### Diseño e integración
+Base inicial Excel convertible a Google Sheets; Apps Script centraliza escrituras autorizadas, validaciones, auditoría y consultas agregadas. Las vistas no mantienen inventarios independientes. Interfaz responsive para móvil, computadora y monitor. Propuesta de refresco automático del monitor cada 30 segundos, configurable según pruebas de cuota, carga y conectividad; refrescar tras operaciones propias confirmadas. Mostrar fecha/hora del último dato válido (America/Guayaquil), estado de conexión y alerta si los datos están desactualizados; jamás mostrar cero como sustituto de error. Si falla conexión, mantener última vista identificada como desactualizada y bloquear confirmaciones que requieran validar saldo. Catálogo público mediante lectura agregada separada; no exponer hojas privadas ni endpoint de escritura anónimo.
+### Alertas y gestión diaria
+Alertar stock bajo por SKU (umbral configurable), pedido próximo a vencer o atrasado, faltantes de producción, lote sin conciliar, paquete bloqueado, inconsistencias y falla de conexión. Asignar responsable, prioridad, fecha y estado de resolución; no cerrar automáticamente alertas sin verificar condición. Reunión operativa breve de inicio de turno: revisar demanda, disponibilidad, capacidad y tareas; cierre: conciliar movimientos y pendientes.
+### Criterios de aceptación pendientes
+- Simular 1.000 cajas aptas y 750 reservadas: todas las vistas autorizadas deben mostrar 250 disponibles. Despachar 250 reservadas: físico 750, reservas 500, disponible 250.
+- Verificar visibilidad por rol, monitor sin datos sensibles, catálogo público sin información interna, actualización tras registro, pérdida de conexión y recuperación, concurrencia y exactitud de agregados.
+- Medir latencia y consumo de cuotas en piloto; si Sheets deja de satisfacer volumen/concurrencia, evaluar migración a base transaccional sin perder IDs ni historial.
+### Pendientes
+Validar diseño de pantalla, roles, alertas, umbrales, conectividad, frecuencia de refresco y dispositivos. Implementar ECO-02, cargar inventario inicial conciliado, probar en bodega y conectar catálogo. No existe tablero operativo activo ni conexión probada.
+Referencia metodológica: ISO 9001:2015, 9.1 (seguimiento, medición, análisis y evaluación) y 10.3 (mejora continua). No implica certificación.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho: especificación documentada; ECO-09 tablero: especificación documentada; ECO-10 costos: pendientes.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
