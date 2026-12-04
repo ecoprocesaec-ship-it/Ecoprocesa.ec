@@ -1,5 +1,5 @@
 # Libro Maestro Ecoprocesa
-Versión 0.4 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
+Versión 0.5 — 2026-12-04. Estado: diseño operativo, pendiente de validación en campo.
 
 ## Registro de decisiones
 - D01: base inicial Excel, convertible a Google Sheets para Apps Script.
@@ -91,8 +91,32 @@ MOVIMIENTOS: id_evento, id_paquete, sku, lote, origen, destino, unidades, operad
 Validar tamaño y peso de paquetes, material de envoltura, impresora/etiquetas, mapa físico, responsables, catálogo de SKU y política de reservas. Implementar y probar Google Sheets/Apps Script y publicación de disponibilidad; el presente documento no implica conexión activa.
 Referencia metodológica: ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 8.5.4 (preservación), 8.6 (liberación). QR como identificador interno, sin afirmar conformidad GS1.
 
+## ECO-07 — Inventario y reservas comerciales
+Versión de unidad 0.1. Responsables propuestos: Kevin (custodia y conciliación), Daniel, Jéssica y Erika (consulta y reservas según permisos), Erika (supervisión de ajustes). Entrada: paquetes liberados en ECO-06. Unidad física de control: paquete QR; unidad de venta: caja. Preferir paquetes completos y permitir fraccionamiento controlado cuando el pedido lo requiera.
+### Procedimiento
+1. Mostrar inventario por SKU, lote, ubicación y paquete. Distinguir stock físico total, stock apto liberado, stock en cuarentena o bloqueado, reservas vigentes y stock disponible. No sumar paquetes a unidades.
+2. El vendedor identifica SKU, cantidad, cliente/pedido y plazo de reserva. El sistema vuelve a consultar el saldo bajo bloqueo de escritura antes de confirmar, asigna paquetes específicos o cantidades dentro de paquetes, y registra ID de reserva, responsable, fecha y vencimiento. No permite reservas superiores al saldo libre. Una cotización sin reserva no compromete existencias.
+3. Estados de reserva: activa, confirmada (pedido comprometido), vencida, cancelada, despachada. Activa y confirmada pendientes de despacho descuentan disponibilidad; una reserva vencida o cancelada libera únicamente su saldo pendiente. Confirmación no duplica descuento. Plazo de reserva configurable, pendiente de aprobación.
+4. Kevin prepara el pedido escaneando paquetes asignados. Si hay fraccionamiento, mantener vínculo padre-hijos y reasignar las cantidades reservadas sin duplicación. Despacho parcial reduce simultáneamente stock físico apto y saldo reservado por la misma cantidad. La entrega y validación final corresponden a ECO-08.
+5. Conciliar diferencias físicas mediante conteo y ajuste autorizado con motivo, evidencia y auditoría; bloquear paquetes dañados, impedir que sus unidades se vendan y resolver reservas afectadas antes de confirmar nuevos pedidos. Nunca corregir stock borrando movimientos.
+6. Tablero interno recalcula tras cada registro confirmado; catálogo público consulta solo SKU y disponibilidad agregada, con fecha de actualización, sin clientes, ubicaciones internas ni costos. No prometer actualización en tiempo real mientras no se pruebe conexión y latencia.
+### Reglas y contrato de datos
+Disponible por SKU = unidades físicas aptas liberadas − saldo de reservas activas/confirmadas sobre esas unidades; excluir cuarentena y bloqueos. Si el resultado es negativo, bloquear ventas y conciliar, no ocultar inconsistencia. Reservas no reducen inventario físico hasta despacho.
+RESERVAS: id_reserva, id_pedido, sku, cantidad, vendedor, fecha_hora, vencimiento, estado, idempotencia.
+ASIGNACIONES: id_asignacion, id_reserva, id_paquete, unidades, unidades_despachadas, unidades_liberadas, estado.
+EVENTOS_INVENTARIO: id_evento, tipo, id_paquete, id_reserva, sku, unidades, fecha_hora, operador, motivo, idempotencia.
+Apps Script: centralizar todas las escrituras autorizadas en el mismo proyecto, usar LockService.getScriptLock(), releer y validar saldos dentro del bloqueo, registrar eventos idempotentes y reconciliar operaciones incompletas. Sheets no ofrece transacciones de base de datos; evitar edición directa de hojas de movimientos y diseñar recuperación ante fallos. Roles verificados en servidor. No habilitar escritura anónima desde web.
+### Pruebas de aceptación pendientes
+- 1.000 cajas aptas, 250 reservadas: 750 disponibles. Segundo vendedor reserva 500: 250 disponibles. Solicitud concurrente de 300 debe rechazarse si solo quedan 250.
+- Despachar las primeras 250: físico apto 750, reservado pendiente 500, disponible 250. Cancelar las 500 restantes: físico 750, reservado 0, disponible 750.
+- Dos vendedores intentan reservar simultáneamente las últimas 100 cajas: solo una reserva de 100 se confirma. Reintentar mismo ID no duplica registro.
+- Probar vencimiento, despacho parcial, fraccionamiento, cuarentena, recuperación tras error de escritura, permisos y conciliación. Validar actualización automática del tablero y catálogo sin exponer información interna.
+### Pendientes
+Aprobar duración de reserva, prioridad comercial, política de fraccionamiento, permisos y frecuencia de conteos; implementar y probar ECO-02 (Sheets/Apps Script) y conexión de catálogo. No existe inventario real cargado ni automatización verificada.
+Referencia metodológica: ISO 9001:2015, 8.5.2 (identificación y trazabilidad) y 8.5.4 (preservación). No implica certificación.
+
 ## Unidades de trabajo
-ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
+ECO-01 web/catálogo: cambios en rama de revisión; ECO-02 base y Apps Script: plantilla inicial, conexión pendiente; ECO-03 recepción: especificación documentada; ECO-04 clasificación: especificación documentada; ECO-05 producción: especificación documentada; ECO-06 paquetes/QR: especificación documentada; ECO-07 inventario/reservas: especificación documentada; ECO-08 ventas/despacho; ECO-09 tablero; ECO-10 costos: pendientes.
 
 ## Referencia metodológica
 ISO 9001:2015, 8.5.2 (identificación y trazabilidad), 7.1.5 (recursos de seguimiento y medición). Referencia de diseño, no declaración de certificación.
